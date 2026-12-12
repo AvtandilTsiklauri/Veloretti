@@ -213,4 +213,414 @@
   </div>
 </section>
 
+<section class="bikes-section">
+  <div class="bike-card">
+    <div class="bike-card-header">
+      <h3>Electric Ace <sup class="bike-sup">Two</sup></h3>
+      <span class="bike-price">€69,07 NET/MONTH</span>
+    </div>
+
+    <div class="bike-stage">
+      <button
+        type="button"
+        class="bike-arrow"
+        (click)="toggleLeftBike()"
+        aria-label="Previous bike image"
+      >
+        &lt;
+      </button>
+
+      <img
+        [src]="bikeImages[leftBikeIndex()]"
+        alt="Veloretti Electric Ace Two"
+        class="bike-img"
+      >
+
+      <button
+        type="button"
+        class="bike-arrow"
+        (click)="toggleLeftBike()"
+        aria-label="Next bike image"
+      >
+        &gt;
+      </button>
+    </div>
+
+    <div class="bike-colors">
+      <button
+        type="button"
+        class="color-dot dot-black"
+        [class.active]="leftColorIndex() === 0"
+        (click)="selectLeftColor(0)"
+        aria-label="Black"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-gray"
+        [class.active]="leftColorIndex() === 1"
+        (click)="selectLeftColor(1)"
+        aria-label="Graphite Gray"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-sand"
+        [class.active]="leftColorIndex() === 2"
+        (click)="selectLeftColor(2)"
+        aria-label="Sand"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-split-black"
+        [class.active]="leftColorIndex() === 3"
+        (click)="selectLeftColor(3)"
+        aria-label="Two-tone Black"
+      ></button>
+    </div>
+  </div>
+
+  <div class="bike-card">
+    <div class="bike-card-header">
+      <h3>Electric Ivy <sup class="bike-sup">Two</sup></h3>
+      <span class="bike-price">€69,07 NET/MONTH</span>
+    </div>
+
+    <div class="bike-stage">
+      <button
+        type="button"
+        class="bike-arrow"
+        (click)="toggleRightBike()"
+        aria-label="Previous bike image"
+      >
+        &lt;
+      </button>
+
+      <img
+        [src]="bikeImages[rightBikeIndex()]"
+        alt="Veloretti Electric Ivy Two"
+        class="bike-img"
+      >
+
+      <button
+        type="button"
+        class="bike-arrow"
+        (click)="toggleRightBike()"
+        aria-label="Next bike image"
+      >
+        &gt;
+      </button>
+    </div>
+
+    <div class="bike-colors">
+      <button
+        type="button"
+        class="color-dot dot-black"
+        [class.active]="rightColorIndex() === 0"
+        (click)="selectRightColor(0)"
+        aria-label="Black"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-gray"
+        [class.active]="rightColorIndex() === 1"
+        (click)="selectRightColor(1)"
+        aria-label="Graphite Gray"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-sand"
+        [class.active]="rightColorIndex() === 2"
+        (click)="selectRightColor(2)"
+        aria-label="Sand"
+      ></button>
+      <button
+        type="button"
+        class="color-dot dot-split-cream"
+        [class.active]="rightColorIndex() === 3"
+        (click)="selectRightColor(3)"
+        aria-label="Two-tone Cream"
+      ></button>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <h2>Get in touch</h2>
+
+  <form class="contact-form" (submit)="$event.preventDefault()">
+    <input
+      type="text"
+      placeholder="First name"
+      aria-label="First name"
+    >
+
+    <input
+      type="text"
+      placeholder="Last name"
+      aria-label="Last name"
+    >
+
+    <input
+      type="email"
+      placeholder="Email address"
+      aria-label="Email address"
+    >
+
+    <input
+      type="tel"
+      placeholder="Phone number"
+      aria-label="Phone number"
+    >
+
+    <input
+      type="text"
+      placeholder="Company name"
+      aria-label="Company name"
+    >
+
+    <div class="select-wrapper">
+      <select aria-label="Company Size">
+        <option value="" disabled selected>Company Size</option>
+        <option value="1-10">1 - 10 employees</option>
+        <option value="11-50">11 - 50 employees</option>
+        <option value="51-200">51 - 200 employees</option>
+        <option value="200+">200+ employees</option>
+      </select>
+      <span class="select-chevron">v</span>
+    </div>
+
+    <input
+      type="number"
+      min="1"
+      placeholder="Number of bikes"
+      aria-label="Number of bikes"
+    >
+
+    <textarea
+      rows="9"
+      placeholder="How can we help"
+      aria-label="How can we help"
+    ></textarea>
+
+    <button type="submit" class="submit-btn">
+      Send the request
+    </button>
+  </form>
+</section>
+
+<section class="faq-section">
+  <div class="faq-container">
+    <h2>Any questions?</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(0)"
+          [attr.aria-expanded]="openFaqIndex() === 0"
+        >
+          <span>What about the paperwork?</span>
+          <span class="faq-icon">{{ openFaqIndex() === 0 ? '-' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === 0) {
+          <div class="faq-answer">
+            <p>
+              The bicycle plan is set up so that there will be no administrative work on your part as the employer. You can use a free online platform
+              that has been created by our leasing partner. This provides you with a simple overview of your business and your employees, allowing
+              you to arrange everything. It also simplifies all the paperwork. Everything is organised with just a few clicks.
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="faq-item">
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(1)"
+          [attr.aria-expanded]="openFaqIndex() === 1"
+        >
+          <span>How does it work with an employee who retires early?</span>
+          <span class="faq-icon">{{ openFaqIndex() === 1 ? '-' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === 1) {
+          <div class="faq-answer">
+            <p>
+              If an employee leaves the company or retires early before the end of the 36-month lease period, they can either take over the lease contract
+              privately, transfer it to a new employer, or return the bike in consultation with the leasing partner.
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="faq-item">
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(2)"
+          [attr.aria-expanded]="openFaqIndex() === 2"
+        >
+          <span>What does a Veloretti Bike Plan cost for an employer?</span>
+          <span class="faq-icon">{{ openFaqIndex() === 2 ? '-' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === 2) {
+          <div class="faq-answer">
+            <p>
+              The Veloretti Bike Plan is completely cost-free for the employer and falls outside of the WKR. The monthly lease amount is paid by the employee
+              through their gross salary, though you can choose to contribute toward the monthly cost if you wish.
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="faq-item">
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(3)"
+          [attr.aria-expanded]="openFaqIndex() === 3"
+        >
+          <span>How is the insurance &amp; maintenance arranged when leasing a Veloretti bike?</span>
+          <span class="faq-icon">{{ openFaqIndex() === 3 ? '-' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === 3) {
+          <div class="faq-answer">
+            <p>
+              Every lease includes an all-in service package for the full 36 months. Your employees are fully covered against theft and damage, receive
+              regular maintenance, and have 24/7 access to roadside assistance.
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="faq-item">
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(4)"
+          [attr.aria-expanded]="openFaqIndex() === 4"
+        >
+          <span>What are the legal requirements for the Veloretti bicycle plan?</span>
+          <span class="faq-icon">{{ openFaqIndex() === 4 ? '-' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === 4) {
+          <div class="faq-answer">
+            <p>
+              To participate, your company must be registered with the Chamber of Commerce and pass a standard credit check by our leasing partner.
+              Employees must have a permanent contract or an employment contract that covers the lease term.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-banner">
+    <div class="footer-banner-inner">
+      <p>
+        Ready to take the Electric Ivy or Ace for a spin? Electric test rides are now available in<br>
+        Amsterdam, Amstelveen, Abcoude, Bussum, Den Haag, Nijmegen, Weesp, Wormerveer,<br>
+        Berlin, Hamburg and Munich. Schedule your test ride now and we'll see you there.
+      </p>
+
+      <a href="#book-now" class="book-now-btn">BOOK NOW</a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-top-bar">
+      <button
+        type="button"
+        class="scroll-top-btn"
+        (click)="scrollToTop()"
+        aria-label="Scroll back to top"
+      >
+        <img src="/images/homepage/image-24.png" alt="Back to top">
+      </button>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Explorer</h4>
+          <a href="#electric">Electric bikes</a>
+          <a href="#city">City bikes</a>
+          <a href="#kids">Kids' bikes</a>
+          <a href="#accessories">Accessories</a>
+          <a href="#outlet">Outlet</a>
+          <a href="#business">Business</a>
+          <a href="#insurance">Insurance Electric</a>
+          <a href="#size-guide">Size guide</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>About</h4>
+          <a href="#about">About us</a>
+          <a href="#journal">Journal</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#press">Press</a>
+          <a href="#jobs">Jobs</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#contact">Contact</a>
+          <a href="#faq">FAQ</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#assembly">Assembly &amp; manuals</a>
+          <a href="#payment">Payment options</a>
+          <a href="#privacy">Privacy policy</a>
+          <a href="#terms">Terms &amp; conditions</a>
+        </div>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Join the ride.</h4>
+        <p class="newsletter-subtitle">Sign up for our newsletter.</p>
+
+        <form class="newsletter-form" (submit)="$event.preventDefault()">
+          <input
+            type="email"
+            placeholder="Enter your email address here"
+            aria-label="Enter your email address here"
+          >
+          <button type="submit" class="subscribe-btn">Subscribe</button>
+        </form>
+
+        <label class="privacy-check">
+          <input type="checkbox">
+          <span>
+            By signing up, I agree to the <a href="#privacy">privacy policy</a> of Veloretti.
+          </span>
+        </label>
+
+        <div class="footer-socials">
+          <a href="#facebook" aria-label="Facebook">
+            <img src="/images/homepage/image-25.png" alt="Facebook">
+          </a>
+          <a href="#instagram" aria-label="Instagram">
+            <img src="/images/homepage/image-26.png" alt="Instagram">
+          </a>
+          <a href="#youtube" aria-label="YouTube">
+            <img src="/images/homepage/image-27.png" alt="YouTube">
+          </a>
+          <a href="#linkedin" aria-label="LinkedIn">
+            <img src="/images/homepage/image-28.png" alt="LinkedIn">
+          </a>
+          <a href="#tiktok" aria-label="TikTok">
+            <img src="/images/homepage/image-29.png" alt="TikTok">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <router-outlet />
