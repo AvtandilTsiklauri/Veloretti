@@ -1,0 +1,431 @@
+<section class="products-hero">
+  <img
+    src="/images/productspage/image-8.png"
+    alt="Veloretti Electric Ivy and Ace"
+    class="products-hero-image"
+  >
+
+  <div class="products-hero-content">
+    <p class="products-hero-label">VELORETTI ELECTRIC</p>
+    <h1>This Is Two.</h1>
+    <p class="products-hero-subtitle">Introducing The All-New Ivy And Ace</p>
+  </div>
+</section>
+
+<section class="products-bikes-section">
+  <div class="p-bike-card">
+    <div class="p-bike-header">
+      <h3>Electric Ace <sup class="p-bike-sup">Two</sup></h3>
+      <p class="p-bike-height">Rider height: 173-200cm</p>
+    </div>
+
+    <div class="p-bike-stage">
+      <button
+        type="button"
+        class="p-bike-arrow"
+        (click)="toggleLeftBike()"
+        aria-label="Previous bike image"
+      >
+        &lt;
+      </button>
+
+      <img
+        [src]="bikeImages[leftBikeIndex()]"
+        alt="Veloretti Electric Ace Two"
+        class="p-bike-img"
+      >
+
+      <button
+        type="button"
+        class="p-bike-arrow"
+        (click)="toggleLeftBike()"
+        aria-label="Next bike image"
+      >
+        &gt;
+      </button>
+    </div>
+
+    <div class="p-bike-footer">
+      <div class="p-bike-actions">
+        <a href="#buy-ace" class="p-buy-btn">Buy Now</a>
+        <a href="#learn-ace" class="p-learn-link">Learn more</a>
+      </div>
+
+      <div class="p-bike-colors">
+        <button
+          type="button"
+          class="p-color-dot dot-black"
+          [class.active]="leftColorIndex() === 0"
+          (click)="selectLeftColor(0)"
+          aria-label="Black"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-gray"
+          [class.active]="leftColorIndex() === 1"
+          (click)="selectLeftColor(1)"
+          aria-label="Graphite Gray"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-sand"
+          [class.active]="leftColorIndex() === 2"
+          (click)="selectLeftColor(2)"
+          aria-label="Sand"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-split-black"
+          [class.active]="leftColorIndex() === 3"
+          (click)="selectLeftColor(3)"
+          aria-label="Two-tone Black"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-bike-card">
+    <div class="p-bike-header">
+      <h3>Electric Ivy <sup class="p-bike-sup">Two</sup></h3>
+      <p class="p-bike-height">Rider height: 164-184cm</p>
+    </div>
+
+    <div class="p-bike-stage">
+      <button
+        type="button"
+        class="p-bike-arrow"
+        (click)="toggleRightBike()"
+        aria-label="Previous bike image"
+      >
+        &lt;
+      </button>
+
+      <img
+        [src]="bikeImages[rightBikeIndex()]"
+        alt="Veloretti Electric Ivy Two"
+        class="p-bike-img"
+      >
+
+      <button
+        type="button"
+        class="p-bike-arrow"
+        (click)="toggleRightBike()"
+        aria-label="Next bike image"
+      >
+        &gt;
+      </button>
+    </div>
+
+    <div class="p-bike-footer">
+      <div class="p-bike-actions">
+        <a href="#buy-ivy" class="p-buy-btn">Buy Now</a>
+        <a href="#learn-ivy" class="p-learn-link">Learn more</a>
+      </div>
+
+      <div class="p-bike-colors">
+        <button
+          type="button"
+          class="p-color-dot dot-black"
+          [class.active]="rightColorIndex() === 0"
+          (click)="selectRightColor(0)"
+          aria-label="Black"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-gray"
+          [class.active]="rightColorIndex() === 1"
+          (click)="selectRightColor(1)"
+          aria-label="Graphite Gray"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-sand"
+          [class.active]="rightColorIndex() === 2"
+          (click)="selectRightColor(2)"
+          aria-label="Sand"
+        ></button>
+        <button
+          type="button"
+          class="p-color-dot dot-split-cream"
+          [class.active]="rightColorIndex() === 3"
+          (click)="selectRightColor(3)"
+          aria-label="Two-tone Cream"
+        ></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="explore-section">
+  <div class="explore-header">
+    <h2>Explore our bikes</h2>
+
+    <div class="explore-arrows">
+      <button
+        type="button"
+        class="explore-arrow"
+        [class.active]="explorePage() === 1"
+        [disabled]="explorePage() === 0"
+        (click)="prevExplore()"
+        aria-label="Previous bikes"
+      >
+        &lt;
+      </button>
+
+      <button
+        type="button"
+        class="explore-arrow"
+        [class.active]="explorePage() === 0"
+        [disabled]="explorePage() === 1"
+        (click)="nextExplore()"
+        aria-label="Next bikes"
+      >
+        &gt;
+      </button>
+    </div>
+  </div>
+
+  <div class="explore-viewport">
+    <div class="explore-track" [class.shifted]="explorePage() === 1">
+      <div class="explore-card">
+        <div class="explore-card-top">
+          <div class="explore-title-row">
+            <h3>City Bikes</h3>
+            <span class="explore-price">From €399</span>
+          </div>
+
+          <div class="explore-tabs">
+            <button
+              type="button"
+              class="explore-tab"
+              [class.active]="cityTab() === 'women'"
+              (click)="selectCityTab('women')"
+            >
+              Women
+            </button>
+            <button
+              type="button"
+              class="explore-tab"
+              [class.active]="cityTab() === 'men'"
+              (click)="selectCityTab('men')"
+            >
+              Men
+            </button>
+          </div>
+        </div>
+
+        <div class="explore-img-wrap">
+          <img
+            src="/images/productspage/image-11.png"
+            alt="Veloretti City Bikes"
+          >
+        </div>
+
+        <div class="explore-actions">
+          <a href="#buy-city" class="p-buy-btn">Buy Now</a>
+          <a href="#learn-city" class="p-learn-link">Learn more</a>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="explore-card-top">
+          <div class="explore-title-row">
+            <h3>Kids' Bikes</h3>
+            <span class="explore-price">From €119</span>
+          </div>
+
+          <p class="explore-subtitle">Ages 1,5 to 8</p>
+        </div>
+
+        <div class="explore-img-wrap">
+          <img
+            src="/images/productspage/image-12.png"
+            alt="Veloretti Kids' Bikes"
+          >
+        </div>
+
+        <div class="explore-actions">
+          <a href="#buy-kids" class="p-buy-btn">Buy Now</a>
+          <a href="#learn-kids" class="p-learn-link">Learn more</a>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="explore-card-top">
+          <div class="explore-title-row">
+            <h3>Accessories</h3>
+          </div>
+
+          <p class="explore-subtitle">Discover</p>
+        </div>
+
+        <div class="explore-img-wrap">
+          <img
+            src="/images/productspage/image-13.png"
+            alt="Veloretti Accessories"
+          >
+        </div>
+
+        <div class="explore-actions">
+          <a href="#buy-accessories" class="p-buy-btn">Buy Now</a>
+          <a href="#learn-accessories" class="p-learn-link">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="commute-section">
+  <h2>Make your commute<br>the best part of your day.</h2>
+
+  <div class="commute-bottom">
+    <p>
+      Clean and timeless designs that make every ride a thrill.<br>
+      Wherever you're heading, our bikes are made to make your daily<br>
+      commute a joy.
+    </p>
+
+    <img
+      src="/images/productspage/image-30.png"
+      alt="Veloretti R emblem"
+      class="commute-emblem"
+    >
+  </div>
+</section>
+
+<section class="partner-section">
+  <img
+    src="/images/productspage/image-14.png"
+    alt="Veloretti partner stores map in the Netherlands"
+    class="partner-image"
+  >
+
+  <div class="partner-content">
+    <h2>Discover your<br>local Veloretti<br>partner store</h2>
+
+    <p>
+      Our partner stores across the Netherlands<br>
+      are there for you. Whether you're looking to<br>
+      pick up a newly ordered bike, need a fix, or<br>
+      want to take a test ride on our Ivy or Ace Two,<br>
+      your ideal biking experience is closer than<br>
+      you think.
+    </p>
+
+    <a href="#stores" class="partner-btn">Find a partner store near you</a>
+  </div>
+</section>
+
+<section class="p-feature-section">
+  <div class="p-feature-image">
+    <img
+      src="/images/productspage/image-15.jpg"
+      alt="Top-down view of a Veloretti electric bicycle"
+    >
+  </div>
+
+  <div class="p-feature-content">
+    <h2>Leasing</h2>
+
+    <p>
+      Want to provide your organisation with mobility in a unique and<br>
+      creative way? Our Electric and City bikes are the perfect solution for<br>
+      healthier employees. So whether it's customised employee bicycles<br>
+      or standout promotional rides, both small and big organisations<br>
+      share the love of our Veloretti designs. Depending on the number of<br>
+      bikes, we will give you a customised quote.
+    </p>
+
+    <a routerLink="/" class="p-feature-link">Learn More</a>
+  </div>
+</section>
+
+<section class="press-section">
+  <h2>They talked about us</h2>
+
+  <div class="press-grid">
+    <div class="press-card">
+      <p>
+        "One of the best e-bikes available at<br>
+        any price and far and away my<br>
+        favourite ride of the year."
+      </p>
+
+    <img
+        src="/images/productspage/image-16.png"
+        alt="The Verge"
+        class="press-logo press-logo-verge"
+      >
+    </div>
+
+    <div class="press-card">
+      <p>
+        “This second-generation Ace is a<br>
+        superhero amongst urban e-<br>
+        bikes… 9/10.”
+      </p>
+
+      <img
+        src="/images/productspage/image-17.png"
+        alt="BRIGHT.nl"
+        class="press-logo"
+      >
+    </div>
+
+    <div class="press-card">
+      <p>
+        "The timeless, chic design and<br>
+        stunning craftsmanship make<br>
+        them the perfect way to get<br>
+        around the city."
+      </p>
+
+      <img
+        src="/images/productspage/image-18.png"
+        alt="VOGUE"
+        class="press-logo press-logo-vogue"
+      >
+    </div>
+  </div>
+</section>
+
+<section class="reddot-section">
+  <img
+    src="/images/productspage/image-19.png"
+    alt="Veloretti Electric Two Red Dot Award"
+    class="reddot-image"
+  >
+
+  <div class="reddot-content">
+    <h2>Red Dot Award</h2>
+
+    <p>
+      Good design is what drives us, and we're<br>
+      proud to share that Veloretti Electric Two has<br>
+      already won the prestigious Red Dot Design<br>
+      Award 2023, as judged by the world's best<br>
+      product designers.
+    </p>
+  </div>
+</section>
+
+<section class="carefree-section">
+  <div class="carefree-content">
+    <h2>Ride carefree</h2>
+
+    <p>
+      Our Qover x Veloretti insurance plan has got you covered. It offers<br>
+      comprehensive coverage against theft, provides assistance in case<br>
+      of any issues, and covers any damages to your bike.
+    </p>
+
+    <a href="#insurance" class="p-feature-link">Learn More</a>
+  </div>
+
+  <div class="carefree-image">
+    <img
+      src="/images/productspage/image-20.jpg"
+      alt="Smiling cyclist riding a Veloretti electric bicycle"
+    >
+  </div>
+</section>

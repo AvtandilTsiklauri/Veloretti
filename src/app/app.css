@@ -972,7 +972,30 @@
   }
 
   .employee-section {
-    gap: 8%;
+    gap: 6%;
+  }
+
+  .service-content h2 {
+    font-size: clamp(34px, 3.8vw, 52px);
+  }
+
+  .service-content p {
+    font-size: 15px;
+  }
+
+  .how-it-works-section {
+    padding: 55px 4%;
+    gap: 6%;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .footer-newsletter {
+    max-width: 480px;
+    margin-right: 0;
   }
 }
 
@@ -995,28 +1018,29 @@
     gap: 16px;
   }
 
-  .hero-image {
-    width: 100%;
+  .hero {
+    aspect-ratio: auto;
+    height: 400px;
   }
 
   .hero-content {
-    left: 5%;
-    width: 90%;
+    left: 20px;
+    width: calc(100% - 40px);
   }
 
   .hero-content h1 {
-    font-size: clamp(22px, 5vw, 38px);
+    font-size: clamp(26px, 6vw, 38px);
     white-space: normal;
   }
 
   .hero-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .employee-section {
-    padding: 35px 20px;
+    padding: 40px 20px;
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 28px;
   }
 
   .employee-image {
@@ -1032,5 +1056,116 @@
 
   .employee-content h2 {
     font-size: 34px;
+  }
+
+  .employee-content p br {
+    display: none;
+  }
+
+  .service-section {
+    aspect-ratio: auto;
+    height: 440px;
+  }
+
+  .service-content {
+    left: 20px;
+    right: 20px;
+    max-width: none;
+  }
+
+  .service-content h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .service-content p {
+    font-size: 14px;
+  }
+
+  .service-content p br {
+    display: none;
+  }
+
+  .how-it-works-section {
+    padding: 40px 20px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .how-it-works-content {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .how-it-works-content h2 {
+    font-size: 34px;
+    margin-bottom: 26px;
+  }
+
+  .how-it-works-image {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+
+  .step-text p br {
+    display: none;
+  }
+
+  .bikes-section {
+    padding: 35px 20px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .bike-card {
+    aspect-ratio: auto;
+    padding: 22px 18px;
+  }
+
+  .bike-img {
+    width: 78%;
+  }
+
+  .contact-section {
+    padding: 70px 20px 70px;
+  }
+
+  .faq-section {
+    padding: 40px 20px 80px;
+  }
+
+  .faq-container h2 {
+    font-size: 44px;
+    letter-spacing: -1.5px;
+  }
+
+  .faq-question {
+    font-size: 16px;
+    padding: 20px 0;
+  }
+
+  .footer-banner {
+    padding: 36px 20px;
+  }
+
+  .footer-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .footer-banner-inner p br {
+    display: none;
+  }
+
+  .footer-main {
+    padding: 28px 20px 70px;
+  }
+
+  .footer-links-group {
+    flex-wrap: wrap;
+    gap: 36px 48px;
   }
 }

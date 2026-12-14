@@ -1,5 +1,6 @@
-import { Component, signal, HostListener } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { Component, signal, HostListener, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -8,9 +9,12 @@ import { RouterOutlet, RouterLink } from '@angular/router';
   styleUrl: './app.css',
 })
 export class App {
+  protected readonly router = inject(Router);
+  protected readonly auth = inject(AuthService);
+
   protected readonly menuOpen = signal(false);
-  protected readonly isSignedIn = signal(false);
-  protected readonly username = signal('Your Username');
+  protected readonly isSignedIn = this.auth.isSignedIn;
+  protected readonly username = this.auth.username;
 
   protected readonly leftBikeIndex = signal(0);
   protected readonly rightBikeIndex = signal(1);
@@ -45,6 +49,12 @@ export class App {
 
   closeProfileMenu() {
     this.menuOpen.set(false);
+  }
+
+  logoutUser() {
+    this.auth.logout();
+    this.closeProfileMenu();
+    this.router.navigate(['/']);
   }
 
   toggleLeftBike() {
