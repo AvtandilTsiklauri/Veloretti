@@ -1,12 +1,12 @@
-<header class="header">
-
+<header class="header" [class.header-transparent]="router.url === '/city'">
+  
   <a routerLink="/" class="logo">
     VELORETTI
   </a>
 
   <nav class="navigation">
     <a routerLink="/products">ELECTRIC <span class="dropdown-arrow">&gt;</span></a>
-    <a href="#city">CITY <span class="dropdown-arrow">&gt;</span></a>
+    <a routerLink="/city">CITY <span class="dropdown-arrow">&gt;</span></a>
     <a href="#kids">KIDS <span class="dropdown-arrow">&gt;</span></a>
     <a href="#accessories">ACCESSORIES</a>
     <a href="#stores">STORES</a>

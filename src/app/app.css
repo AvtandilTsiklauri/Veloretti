@@ -21,6 +21,23 @@
   z-index: 100;
 }
 
+.header.header-transparent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+}
+
+.header.header-transparent .logo,
+.header.header-transparent .navigation a,
+.header.header-transparent .language-button {
+  color: #fff;
+}
+
+.header.header-transparent .icon-button:not(.language-button) img {
+  filter: brightness(0) invert(1);
+}
+
 .logo {
   color: #111;
   text-decoration: none;
